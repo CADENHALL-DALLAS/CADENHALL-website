@@ -3,119 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cadenhall | Elevated Independent Living in Dallas, TX</title>
-  <meta name="description" content="Cadenhall provides dignified, all-inclusive independent shared housing in Dallas, TX for seniors, military veterans, and individuals in reentry." />
+  <title>Cadenhall | Independent Shared Housing in Dallas, TX</title>
   <style>
-    :root {
-      --primary: #0f3d36;
-      --primary-light: #16594f;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --bg-cream: #faf9f6;
-      --bg-white: #ffffff;
-      --text-dark: #18181b;
-      --text-muted: #52525b;
-      --border: #e4e4e7;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-dark); background-color: var(--bg-cream); line-height: 1.65; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #18181b; background: #faf9f6; line-height: 1.6; }
     a { text-decoration: none; color: inherit; }
-    img { max-width: 100%; display: block; }
+    .topbar { background: #092622; color: #cbd5e1; font-size: 13px; padding: 8px 20px; text-align: center; }
+    .topbar strong { color: #fff; }
+    header { background: #fff; border-bottom: 1px solid #e4e4e7; position: sticky; top: 0; z-index: 50; }
+    .nav { max-width: 1140px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 23px; font-weight: 800; letter-spacing: 2px; color: #0f3d36; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; color: #52525b; }
+    .btn { background: #0f3d36; color: #fff; padding: 11px 20px; border-radius: 6px; font-size: 14px; font-weight: 700; display: inline-block; }
+    .btn-gold { background: #d97706; color: #fff; padding: 14px 28px; border-radius: 6px; font-size: 15px; font-weight: 700; display: inline-block; }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.5); color: #fff; padding: 14px 28px; border-radius: 6px; font-size: 15px; font-weight: 600; display: inline-block; }
+    .hero { background: linear-gradient(rgba(9,38,34,0.88), rgba(15,61,54,0.85)), url('https://unsplash.com') center/cover; color: #fff; padding: 95px 20px; text-align: center; }
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+    .tag { display: inline-block; background: rgba(217,119,6,0.25); border: 1px solid #fbbf24; color: #fcd34d; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 5px 12px; border-radius: 4px; margin-bottom: 18px; }
+    .hero h1 { font-size: 44px; font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
+    .hero p { font-size: 18px; color: #e2e8f0; margin-bottom: 30px; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .strip { background: #fff; border-bottom: 1px solid #e4e4e7; padding: 24px 20px; }
+    .strip-grid { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; }
+    .strip-grid strong { display: block; font-size: 19px; color: #0f3d36; }
+    .strip-grid span { font-size: 13px; color: #52525b; }
+    .sec { max-width: 1140px; margin: 0 auto; padding: 72px 20px; }
+    .sec-white { background: #fff; border-top: 1px solid #e4e4e7; border-bottom: 1px solid #e4e4e7; }
+    .head { text-align: center; max-width: 640px; margin: 0 auto 44px; }
+    .head span { color: #d97706; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
+    .head h2 { font-size: 32px; font-weight: 800; margin: 6px 0 10px; }
+    .head p { color: #52525b; font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+    .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+    .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .card-body { padding: 24px; }
+    .card-body h3 { font-size: 19px; color: #0f3d36; margin-bottom: 8px; }
+    .card-body p { font-size: 14px; color: #52525b; }
+    .pillar { background: #faf9f6; border: 1px solid #e4e4e7; border-top: 4px solid #0f3d36; border-radius: 10px; padding: 28px; }
+    .pillar h3 { font-size: 20px; margin-bottom: 8px; }
+    .pillar p { font-size: 14px; color: #52525b; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .inc { background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; padding: 24px; }
+    .inc h4 { font-size: 17px; color: #0f3d36; margin-bottom: 6px; }
+    .inc p { font-size: 14px; color: #52525b; }
+    .partner { background: #0f3d36; color: #fff; border-radius: 14px; padding: 44px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; }
+    .partner-text { max-width: 650px; }
+    .partner-text h2 { font-size: 28px; margin: 6px 0 12px; }
+    .partner-text p { color: #d1fae5; font-size: 15px; margin-bottom: 14px; }
+    .partner-text ul { padding-left: 20px; color: #ecfdf5; font-size: 14px; }
+    .contact { background: #f1f5f9; border-top: 1px solid #e4e4e7; padding: 72px 20px; }
+    .form-wrap { max-width: 620px; margin: 0 auto; background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 34px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); }
+    .form-wrap h2 { font-size: 26px; text-align: center; margin-bottom: 8px; }
+    .form-wrap p { text-align: center; font-size: 14px; color: #52525b; margin-bottom: 22px; }
+    .fg { margin-bottom: 15px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; font-family: inherit; }
+    button { width: 100%; background: #0f3d36; color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: 700; border-radius: 6px; cursor: pointer; }
+    footer { background: #092622; color: #94a3b8; text-align: center; padding: 44px 20px; font-size: 14px; }
+    footer strong { color: #fff; font-size: 18px; letter-spacing: 1.5px; }
+    .disc { font-size: 12px; color: #64748b; max-width: 720px; margin: 14px auto 0; }
+    @media (max-width: 768px) { .nav-links { display: none; } .hero h1 { font-size: 32px; } .partner { padding: 28px; } }
+  </style>
+</head>
+<body>
 
-    .top-bar { background: #092622; color: #cbd5e1; font-size: 13px; padding: 8px 20px; }
-    .top-bar-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .top-bar strong { color: #ffffff; }
+  <div class="topbar">Dallas, Texas Independent Shared Housing &nbsp;|&nbsp; Call: <strong>(214) 555-0199</strong> &nbsp;|&nbsp; Email: <strong>info@cadenhall.com</strong></div>
 
-    header { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-    .nav-wrap { max-width: 1180px; margin: 0 auto; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 24px; font-weight: 800; letter-spacing: 2.5px; color: var(--primary); text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
-    .logo-mark { width: 12px; height: 12px; background: var(--accent); transform: rotate(45deg); display: inline-block; }
-    nav { display: flex; gap: 30px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
-    nav a:hover { color: var(--primary); }
-    .nav-cta { background: var(--primary); color: #ffffff; padding: 11px 22px; border-radius: 6px; font-size: 14px; font-weight: 600; transition: background 0.2s; }
-    .nav-cta:hover { background: var(--primary-light); }
+  <header>
+    <div class="nav">
+      <a href="#" class="logo">Cadenhall</a>
+      <div class="nav-links">
+        <a href="#spaces">Residences</a>
+        <a href="#serve">Who We Serve</a>
+        <a href="#included">What's Included</a>
+        <a href="#referrals">Caseworkers</a>
+      </div>
+      <a href="#contact" class="btn">Check Availability</a>
+    </div>
+  </header>
 
-    .hero {
-      background: linear-gradient(105deg, rgba(9, 38, 34, 0.92) 0%, rgba(15, 61, 54, 0.80) 55%, rgba(15, 61, 54, 0.65) 100%),
-                  url('https://unsplash.com') center/cover no-repeat;
-      color: #ffffff;
-      padding: 110px 20px;
-    }
-    .hero-inner { max-width: 1180px; margin: 0 auto; }
-    .hero-content { max-width: 680px; }
-    .eyebrow { display: inline-block; background: rgba(217, 119, 6, 0.2); border: 1px solid rgba(251, 191, 36, 0.45); color: #fcd34d; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 14px; border-radius: 4px; margin-bottom: 22px; }
-    .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.14; letter-spacing: -0.5px; margin-bottom: 20px; }
-    .hero p { font-size: 18px; color: #e2e8f0; margin-bottom: 34px; max-width: 600px; }
-    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-    .btn-primary { background: var(--accent); color: #ffffff; font-weight: 700; padding: 15px 30px; border-radius: 6px; font-size: 15px; transition: background 0.2s; display: inline-block; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.4); color: #ffffff; font-weight: 600; padding: 15px 30px; border-radius: 6px; font-size: 15px; transition: background 0.2s; display: inline-block; }
-    .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="tag">Dallas, Texas • Independent Living Facility</span>
+      <h1>Where Independence Meets a Higher Standard</h1>
+      <p>Safe, clean, co-ed shared housing at <strong>Cadenhall</strong> designed for seniors, military veterans, and individuals transitioning through parole or reentry. All-inclusive monthly rates from <strong>$800 – $3,000</strong>.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-gold">Apply for a Room</a>
+        <a href="#referrals" class="btn-outline">Caseworker &amp; Agency Referrals</a>
+      </div>
+    </div>
+  </section>
 
-    .trust-strip { background: var(--bg-white); border-bottom: 1px solid var(--border); padding: 28px 20px; }
-    .trust-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; text-align: center; }
-    .trust-item strong { display: block; font-size: 20px; font-weight: 800; color: var(--primary); }
-    .trust-item span { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  <div class="strip">
+    <div class="strip-grid">
+      <div><strong>$800 – $3,000 / mo</strong><span>All-Inclusive Private &amp; Shared Rooms</span></div>
+      <div><strong>Zero Utility Bills</strong><span>Electric, Water, HVAC &amp; Wi-Fi Included</span></div>
+      <div><strong>Same-Day Intake</strong><span>Fast Placement for Agencies &amp; Families</span></div>
+      <div><strong>Dallas Transit Access</strong><span>Near DART Lines, Groceries &amp; Clinics</span></div>
+    </div>
+  </div>
 
-    .section { max-width: 1180px; margin: 0 auto; padding: 88px 20px; }
-    .section-full-white { background: var(--bg-white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-head { text-align: center; max-width: 660px; margin: 0 auto 54px auto; }
-    .section-label { color: var(--accent); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: 8px; }
-    .section-head h2 { font-size: 34px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.3px; margin-bottom: 12px; }
-    .section-head p { color: var(--text-muted); font-size: 16px; }
+  <section id="spaces" class="sec">
+    <div class="head">
+      <span>Inside Cadenhall</span>
+      <h2>Move-In Ready Homes Built for Stability</h2>
+      <p>Clean, thoughtfully maintained residential properties in Dallas designed for comfort, privacy, and respectful community living.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <img src="https://unsplash.com" alt="Furnished Living Room" />
+        <div class="card-body">
+          <h3>Inviting Common Areas</h3>
+          <p>Spacious, furnished living and lounge rooms where residents can relax, read, and enjoy a peaceful home environment.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://unsplash.com" alt="Furnished Bedroom" />
+        <div class="card-body">
+          <h3>Private &amp; Shared Bedrooms</h3>
+          <p>Turnkey furnished rooms offering clean bedding, personal storage, and flexible private or shared co-ed accommodations.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://unsplash.com" alt="Modern Kitchen" />
+        <div class="card-body">
+          <h3>Full Kitchen &amp; Dining</h3>
+          <p>Modern kitchens stocked with full-size appliances, dedicated pantry space, and clean dining areas for daily meals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
-    .space-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: transform 0.2s; }
-    .space-card:hover { transform: translateY(-4px); }
-    .space-card img { width: 100%; height: 240px; object-fit: cover; }
-    .space-body { padding: 26px; }
-    .space-body h3 { font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
-    .space-body p { font-size: 14px; color: var(--text-muted); }
-
-    .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
-    .pillar-card { background: var(--bg-cream); border: 1px solid var(--border); border-top: 4px solid var(--primary); border-radius: 10px; padding: 32px; }
-    .pillar-card h3 { font-size: 21px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
-    .pillar-card p { font-size: 15px; color: var(--text-muted); }
-
-    .included-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
-    .included-item { background: var(--bg-white); border: 1px solid var(--border); border-radius: 10px; padding: 26px; }
-    .included-num { display: inline-block; font-size: 12px; font-weight: 800; color: var(--accent); background: #fef3c7; padding: 4px 10px; border-radius: 4px; margin-bottom: 12px; }
-    .included-item h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text-dark); }
-    .included-item p { font-size: 14px; color: var(--text-muted); }
-
-    .partner-panel { background: var(--primary); color: #ffffff; border-radius: 16px; padding: 54px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
-    .partner-panel .section-label { color: #fcd34d; }
-    .partner-panel h2 { font-size: 30px; font-weight: 800; line-height: 1.25; margin-bottom: 14px; }
-    .partner-panel p { color: #d1fae5; font-size: 15px; margin-bottom: 20px; }
-    .partner-list { list-style: none; }
-    .partner-list li { padding-left: 22px; position: relative; margin-bottom: 10px; font-size: 14px; color: #ecfdf5; }
-    .partner-list li::before { content: "\2713"; position: absolute; left: 0; color: #fbbf24; font-weight: 800; }
-    .partner-card-right { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 30px; text-align: center; }
-    .partner-card-right h3 { font-size: 20px; margin-bottom: 10px; }
-    .partner-card-right p { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
-
-    .faq-list { max-width: 800px; margin: 0 auto; display: grid; gap: 16px; }
-    .faq-item { background: var(--bg-white); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
-    .faq-item h4 { font-size: 17px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
-    .faq-item p { font-size: 14px; color: var(--text-muted); }
-
-    .contact-section { background: #f1f5f9; border-top: 1px solid var(--border); padding: 88px 20px; }
-    .contact-grid { max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.3fr; gap: 44px; align-items: start; }
-    .contact-info h2 { font-size: 32px; font-weight: 800; color: var(--text-dark); margin-bottom: 14px; }
-    .contact-info p { color: var(--text-muted); font-size: 15px; margin-bottom: 26px; }
-    .contact-detail { background: var(--bg-white); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 14px; }
-    .contact-detail span { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 4px; }
-    .contact-detail strong { font-size: 18px; color: var(--primary); }
-
-    .form-box { background: var(--bg-white); border: 1px solid var(--border); border-radius: 14px; padding: 38px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .field { margin-bottom: 18px; }
-    label { display: block; font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
-    input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; font-family: inherit; background: #ffffff; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 61, 54, 0.12); }
-    .submit-btn { width: 100%; background: var(--primary); color: #ffffff; border: none; padding: 15px; font-size: 16px; font-weight: 700; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
-    .submit-btn:hover { background: var(--primary-light); }
-
-    footer { background: #092622; color: #94a3b8; padding: 56px 20px 40px 20px; font-size: 14px; }
-    .footer-inner { max-width: 1180px; margin: 0 auto; text-align: center; }
+  <div class="sec-white">
+    <section id="serve" class="sec">
+      <div class="head">
+        <span>Our Community</span>
+        <h2>Who Cadenhall Serves</h2>
+        <p>Structured, independent shared housing for adults who manage their own daily personal needs without medical supervision.</p>
+      </div>
+      <div class="grid-3">
+        <div class="pillar">
+          <h3>Seniors &amp; Older Adults</h3>
+          <p>Peaceful, community-oriented residences for independent seniors seeking comfort, companionship, and predictable monthly expenses without high assisted-living costs.</p>
+        </div>
+        <div class="pillar">
+          <h3>Military Veterans</h3>
