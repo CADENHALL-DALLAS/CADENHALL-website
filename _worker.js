@@ -476,8 +476,36 @@ export default {
     url.hostname='cadenhall.com'
     return Response.redirect(url.href,307)
   }
+  if(url.pathname.startsWith('/mail-check-'))return checkDelivery(request,env,url)
   if(url.pathname==='/api') return onRequest({request,env,waitUntil:p=>ctx.waitUntil(p)})
   if(url.pathname!=='/' && url.pathname!=='/index.html' && url.pathname!=='/favicon.ico' && url.pathname!=='/robots.txt')return new Response('Not found',{status:404})
   return env.ASSETS.fetch(request)
  }
+}
+
+async function checkDelivery(request,env,url){
+ if(!env.DB||!env.RESEND_KEY||env.STAFF_EMAIL!=='info@cadenhall.com'||url.origin!==env.ORIGIN||Date.now()>1797754077000||await digest(url.pathname)!=='6b19510f46cb14112a7780bbb757e10e72c7987c157fa836efaadf189047b8d8')return fail(404)
+ const headers={'content-type':'text/html;charset=UTF-8','cache-control':'no-store','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'",'x-robots-tag':'noindex'}
+ if(request.method==='GET')return new Response('<h1>Cadenhall internal mail test</h1><p>Only info@cadenhall.com receives the 8 inquiry pairs and 1 referral pair. Synthetic data only. No public intake.</p><form method="post"><button>Send Cadenhall test</button></form>',{headers})
+ if(request.method!=='POST'||request.headers.get('Origin')!==env.ORIGIN)return fail(403)
+ const claim=await env.DB.prepare('INSERT INTO limits(bucket,count,expires) VALUES(?,1,?) ON CONFLICT DO NOTHING RETURNING count').bind('test-mail-E80FA6',1797754077000+86400000).first()
+ if(!claim)return fail(409)
+ const out=[]
+ for(const [i,category] of [...Object.keys(rules),'referral'].entries()){
+ const ref='TEST-E80FA6-'+(i+1),language=i%2?'es':'en',flags=[]
+ const e={ORIGIN:env.ORIGIN,DATA_KEY:base64(crypto.getRandomValues(new Uint8Array(32))),STAFF_EMAIL:env.STAFF_EMAIL,RESEND_KEY:env.RESEND_KEY,FROM_EMAIL:env.FROM_EMAIL,
+ DB:{prepare(q){return {bind(){return {run(){flags.push(q.split(' SET ')[1].split('=')[0])}}}}}}}
+ if(i>0)await new Promise(r=>setTimeout(r,1650))
+ if(category==='referral'){
+ const sealed=await box(e.DATA_KEY,ref,{data:{email:e.STAFF_EMAIL,language},code:'SAMPLE-ONLY'})
+ await deliver(e,{sealed,ref})
+ }else{
+ const fields={'Your email':e.STAFF_EMAIL,'Work or contact email':e.STAFF_EMAIL}
+ const sealed=await box(e.DATA_KEY,ref,{fields,language})
+ await notify(e,{sealed,ref,category,created:Date.now()})
+ }
+ out.push({ref,category,flags})
+ if(!flags.length)break
+ }
+ return reply(out)
 }
