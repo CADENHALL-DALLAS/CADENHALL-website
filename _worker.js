@@ -477,7 +477,5 @@ export default {
     return Response.redirect(url.href,307)
   }
   if(url.pathname==='/api') return onRequest({request,env,waitUntil:p=>ctx.waitUntil(p)})
-  if(url.pathname!=='/' && url.pathname!=='/index.html' && url.pathname!=='/favicon.ico' && url.pathname!=='/robots.txt')return new Response('Not found',{status:404})
-  return env.ASSETS.fetch(request)
- }
-}
+  const allowed=['/','/index.html','/partners.html','/partners','/fast-facts.html','/fast-facts','/favicon.ico','/robots.txt']
+if(!allowed.includes(url.pathname))return new Response('Not found',{status:404})
