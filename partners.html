@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Referral Partners | Cadenhall Independent Living & Transportation — Dallas, TX</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --night: #102520;
+      --dark: #163d35;
+      --border: #324151;
+      --gold: #eab653;
+      --paper: #f7f4ed;
+      --ink: #182127;
+      --muted: #52605c;
+      --serif: 'Cormorant', Georgia, serif;
+      --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 16px/1.6 var(--sans);
+    }
+    .topbar {
+      background: var(--night);
+      color: var(--paper);
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font: 700 22px/1 var(--serif);
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links a {
+      color: var(--paper);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .hero {
+      background: var(--dark);
+      color: var(--paper);
+      padding: 48px 24px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero h1 {
+      font: 400 clamp(36px, 5vw, 56px)/1.05 var(--serif);
+      margin: 0 0 10px;
+      color: var(--gold);
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 17px;
+      opacity: 0.92;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .form-card {
+      background: #ffffff;
+      border: 1px solid #dcd7cc;
+      border-top: 4px solid var(--dark);
+      padding: 32px;
+      border-radius: 4px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--night);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #c5bfb2;
+      border-radius: 4px;
+      font: 400 15px var(--sans);
+      background: #fcfbf9;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--dark);
+      background: #ffffff;
+    }
+    .btn {
+      background: var(--gold);
+      color: var(--night);
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status-box {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .status-success {
+      background: #e6f4ea;
+      color: #137333;
+      border: 1px solid #ceead6;
+    }
+    .status-error {
+      background: #fce8e6;
+      color: #c5221f;
+      border: 1px solid #fad2cf;
+    }
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid #dcd7cc;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">CADENHALL</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="fast-facts.html">Fast Facts</a>
+      <a href="partners.html">Referral Partners</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Agency &amp; Partner Referral Portal</h1>
+    <p>Submit a client for independent shared housing or release transportation in Dallas–Fort Worth. Submissions route directly to our placement desk.</p>
+  </section>
+
+  <main class="wrap">
+    <div class="form-card">
+      <form id="referralForm">
+        <div class="form-grid">
+          <div>
+            <label for="referrerName">Referring Officer / Case Worker Name *</label>
+            <input type="text" id="referrerName" required placeholder="e.g., Officer J. Smith" />
+          </div>
+          <div>
+            <label for="referralSource">Facility / Agency Name *</label>
+            <input type="text" id="referralSource" required placeholder="e.g., Dallas County Jail / Parole District" />
+          </div>
+          <div>
+            <label for="referrerPhone">Direct Phone *</label>
+            <input type="tel" id="referrerPhone" required placeholder="(214) 555-0199" />
+          </div>
+          <div>
+            <label for="referrerEmail">Official Email *</label>
+            <input type="email" id="referrerEmail" required placeholder="name@agency.gov" />
+          </div>
+
+          <div class="full"><hr style="border:none;border-top:1px solid #ece7dc;margin:8px 0;"></div>
+
+          <div>
+            <label for="clientName">Client Full Name (or Initials) *</label>
+            <input type="text" id="clientName" required placeholder="Client Name" />
+          </div>
+          <div>
+            <label for="targetDate">Target Release / Move-In / Ride Date *</label>
+            <input type="date" id="targetDate" required />
+          </div>
+          <div>
+            <label for="serviceNeeded">Service Needed *</label>
+            <select id="serviceNeeded" required>
+              <option value="Independent Housing">Independent Housing</option>
+              <option value="Transportation Only">Transportation Only</option>
+              <option value="Housing + Transportation">Housing + Transportation</option>
+            </select>
+          </div>
+          <div>
+            <label for="programCategory">Client Category *</label>
+            <select id="programCategory" required>
+              <option value="Parole / Reentry">Parole / Reentry</option>
+              <option value="Veteran">Veteran</option>
+              <option value="Senior">Senior</option>
+              <option value="General Independent">General Independent</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="notes">Placement Notes / Pickup Location / Special Requirements</label>
+            <textarea id="notes" rows="4" placeholder="Include release facility address, funding source, or supervision reporting details..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">Submit Referral to Cadenhall Desk</button>
+        <div id="statusBox" class="status-box"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    Cadenhall Independent Living &amp; Transportation &bull; Dallas, TX &bull; <a href="fast-facts.html" style="color:var(--dark);font-weight:700;">View Program Fast Facts &rarr;</a>
+  </footer>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxk1cNWPAO8Gywu8_7a06D8CuLiiQRbsnCXiLh_zy9AMGU2o_Q9RSL8Y6tVT2oeaJIh/exec";
+
+    document.getElementById("referralForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const statusBox = document.getElementById("statusBox");
+      btn.disabled = true;
+      btn.textContent = "Submitting Referral...";
+      statusBox.style.display = "none";
+
+      const payload = {
+        referrerName: document.getElementById("referrerName").value.trim(),
+        referralSource: document.getElementById("referralSource").value.trim(),
+        referrerPhone: document.getElementById("referrerPhone").value.trim(),
+        referrerEmail: document.getElementById("referrerEmail").value.trim(),
+        clientName: document.getElementById("clientName").value.trim(),
+        targetDate: document.getElementById("targetDate").value,
+        serviceNeeded: document.getElementById("serviceNeeded").value,
+        programCategory: document.getElementById("programCategory").value,
+        notes: document.getElementById("notes").value.trim()
+      };
+
+      try {
+        await fetch(WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        statusBox.className = "status-box status-success";
+        statusBox.textContent = "Referral received! Our placement desk has logged your client and will follow up promptly.";
+        statusBox.style.display = "block";
+        document.getElementById("referralForm").reset();
+      } catch (err) {
+        statusBox.className = "status-box status-error";
+        statusBox.textContent = "Submission error. Please verify your connection or contact Cadenhall directly.";
+        statusBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Referral to Cadenhall Desk";
+      }
+    });
+  </script>
+</body>
+</html>
