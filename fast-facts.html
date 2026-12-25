@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fast Facts | Cadenhall Independent Living & Transportation — Dallas, TX</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --night: #102520;
+      --dark: #163d35;
+      --border: #324151;
+      --gold: #eab653;
+      --paper: #f7f4ed;
+      --ink: #182127;
+      --muted: #52605c;
+      --serif: 'Cormorant', Georgia, serif;
+      --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 16px/1.6 var(--sans);
+    }
+    .topbar {
+      background: var(--night);
+      color: var(--paper);
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font: 700 22px/1 var(--serif);
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links a {
+      color: var(--paper);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .hero {
+      background: var(--dark);
+      color: var(--paper);
+      padding: 56px 24px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero h1 {
+      font: 400 clamp(38px, 5vw, 60px)/1.05 var(--serif);
+      margin: 0 0 12px;
+      color: var(--gold);
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 18px;
+      opacity: 0.92;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--night);
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #dcd7cc;
+      border-top: 4px solid var(--dark);
+      padding: 24px;
+      border-radius: 4px;
+    }
+    .card h2 {
+      font: 600 26px/1.15 var(--serif);
+      color: var(--dark);
+      margin: 0 0 12px;
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .card li { margin-bottom: 8px; }
+    .notice {
+      background: var(--night);
+      color: var(--paper);
+      padding: 28px;
+      border-radius: 4px;
+      border-left: 4px solid var(--gold);
+    }
+    .notice h3 {
+      font: 600 24px/1.2 var(--serif);
+      color: var(--gold);
+      margin: 0 0 8px;
+    }
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid #dcd7cc;
+    }
+    @media print {
+      .topbar, .btn, footer { display: none; }
+      body { background: #fff; }
+      .hero { padding: 24px; background: #163d35 !important; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">CADENHALL</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="fast-facts.html">Fast Facts</a>
+      <a href="partners.html">Referral Partners</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Program &amp; Facility Fast Facts</h1>
+    <p>Structured, dignified independent shared living and regional transition transportation across Dallas–Fort Worth.</p>
+    <button class="btn" onclick="window.print()">Print / Save PDF Fact Sheet</button>
+  </section>
+
+  <main class="wrap">
+    <div class="grid">
+      <div class="card">
+        <h2>Who We Serve</h2>
+        <ul>
+          <li><strong>Justice-Involved &amp; Reentry Adults:</strong> Individuals transitioning from federal, state, or county facilities on parole or probation.</li>
+          <li><strong>Veterans:</strong> Independent shared housing tailored for stability and routine.</li>
+          <li><strong>Seniors &amp; Fixed-Income Adults:</strong> Safe, structured, all-inclusive living environments.</li>
+          <li><strong>Requirement:</strong> All residents must be 100% independent in Activities of Daily Living (ADLs).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Housing Structure &amp; Rates</h2>
+        <ul>
+          <li><strong>Setting:</strong> Shared, fully furnished residential homes in Dallas, TX.</li>
+          <li><strong>All-Inclusive Monthly Rate:</strong> $1,000 – $1,250/month (covers utilities, Wi-Fi, furnishings, and household essentials).</li>
+          <li><strong>Zero Hidden Fees:</strong> Straightforward intake designed for fast case-worker verification and placement.</li>
+          <li><strong>House Standards:</strong> Drug- and alcohol-free environment with clear community guidelines.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Transition Transportation</h2>
+        <ul>
+          <li><strong>Direct Facility Pickups:</strong> Scheduled transport from prisons, county jails, and regional hubs directly to housing or supervision check-ins.</li>
+          <li><strong>DFW &amp; Regional Coverage:</strong> Reliable door-to-door coordination for release dates and mandatory appointments.</li>
+          <li><strong>Standalone or Bundled:</strong> Available as a standalone ride service or paired with Cadenhall housing placement.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notice">
+      <h3>Admission &amp; Eligibility Standards</h3>
+      <p style="margin:0;">Cadenhall provides independent, non-medical shared housing. To maintain a safe residential community, we do not accept individuals requiring skilled nursing care, medical detox, or individuals with offenses involving arson or sex offenses. Same-day placement verification is available for referring agencies.</p>
+    </div>
+  </main>
+
+  <footer>
+    Cadenhall Independent Living &amp; Transportation &bull; Dallas, TX &bull; <a href="partners.html" style="color:var(--dark);font-weight:700;">Submit a Referral &rarr;</a>
+  </footer>
+</body>
+</html>
