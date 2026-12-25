@@ -394,3 +394,6 @@ async function deliver(env,row){
  const {data,code}=await box(env.DATA_KEY,ref,sealed,true)
  const spanish=data.language==='es'
  const mail=async (to,subject,text,id)=>{
+    return env.ASSETS.fetch(request);
+  }
+};
